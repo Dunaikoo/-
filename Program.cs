@@ -6,16 +6,21 @@ class Program
 {
     static Random rnd = new Random();
 
+    // Рекорди: име на играча -> най-добър резултат (точки)
+    static Dictionary<string, int> bestScores = new Dictionary<string, int>();
+
     static void Main()
     {
         Console.OutputEncoding = Encoding.UTF8;
         Console.InputEncoding = Encoding.Unicode;
+        LoadSampleData();
 
         while (true)
         {
             Console.WriteLine();
             Console.WriteLine("=== Игра „Познай числото“ ===");
             Console.WriteLine("1. Нова игра");
+            Console.WriteLine("2. Класация топ 5");
             Console.WriteLine("0. Изход");
             Console.Write("Избор: ");
             string choice = Console.ReadLine();
@@ -23,6 +28,7 @@ class Program
             switch (choice)
             {
                 case "1": PlayGame(); break;
+                case "2": ShowTopFive(); break;
                 case "0": return;
                 default: Console.WriteLine("Невалиден избор."); break;
             }
@@ -51,6 +57,62 @@ class Program
             max *= 2; // след всяка победа обхватът се удвоява
         }
         Console.WriteLine($"Край на играта. Стигна до ниво {level} с общо {totalPoints} точки.");
+        SaveScore(totalPoints);
+    }
+
+    static void LoadSampleData()
+    {
+        bestScores.Add("Иван", 1200);
+        bestScores.Add("Мария", 950);
+        bestScores.Add("Георги", 700);
+        bestScores.Add("Елена", 430);
+        bestScores.Add("Петър", 180);
+    }
+
+    // ---------- Рекорди ----------
+
+    // Пита за име и пази резултата, ако е по-добър от досегашния рекорд на играча
+    static void SaveScore(int points)
+    {
+        Console.Write("Твоето име за класацията: ");
+        string name = Console.ReadLine().Trim();
+        if (name == "")
+        {
+            Console.WriteLine("Без име резултатът не се записва.");
+            return;
+        }
+
+        if (!bestScores.ContainsKey(name))
+        {
+            bestScores.Add(name, points);
+            Console.WriteLine("Резултатът е записан.");
+        }
+        else if (points > bestScores[name])
+        {
+            bestScores[name] = points;
+            Console.WriteLine("Нов личен рекорд!");
+        }
+        else
+        {
+            Console.WriteLine($"Личният ти рекорд остава {bestScores[name]} точки.");
+        }
+    }
+
+    static void ShowTopFive()
+    {
+        if (bestScores.Count == 0)
+        {
+            Console.WriteLine("Няма рекорди.");
+            return;
+        }
+
+        // Копираме речника в списък и го подреждаме по точки, от най-много към най-малко
+        List<KeyValuePair<string, int>> ranking = new List<KeyValuePair<string, int>>(bestScores);
+        ranking.Sort((a, b) => b.Value.CompareTo(a.Value));
+
+        Console.WriteLine("=== Топ 5 ===");
+        for (int i = 0; i < ranking.Count && i < 5; i++)
+            Console.WriteLine($"{i + 1}. {ranking[i].Key} – {ranking[i].Value} точки");
     }
 
     // Връща true, ако потребителят отговори с "д" (или "d")
