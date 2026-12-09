@@ -35,9 +35,30 @@ class Program
         if (max == 0)
             return;
 
-        int attempts = GuessNumber(max);
-        int points = CalculatePoints(max, attempts);
-        Console.WriteLine($"Браво! Позна числото с {attempts} опита и получаваш {points} точки.");
+        int level = 1;
+        int totalPoints = 0;
+        while (true)
+        {
+            Console.WriteLine($"--- Ниво {level} ---");
+            int attempts = GuessNumber(max);
+            int points = CalculatePoints(max, attempts);
+            totalPoints += points;
+            Console.WriteLine($"Браво! Позна числото с {attempts} опита и получаваш {points} точки. Общо: {totalPoints}.");
+
+            if (!AskYesNo("Следващо ниво с по-голям обхват? (д/н): "))
+                break;
+            level++;
+            max *= 2; // след всяка победа обхватът се удвоява
+        }
+        Console.WriteLine($"Край на играта. Стигна до ниво {level} с общо {totalPoints} точки.");
+    }
+
+    // Връща true, ако потребителят отговори с "д" (или "d")
+    static bool AskYesNo(string question)
+    {
+        Console.Write(question);
+        string answer = Console.ReadLine().Trim().ToLower();
+        return answer == "д" || answer == "d";
     }
 
     // Точки = горна граница × 10 ÷ брой опити (по-труден обхват и по-малко опити = повече точки)
