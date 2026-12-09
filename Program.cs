@@ -36,7 +36,14 @@ class Program
             return;
 
         int attempts = GuessNumber(max);
-        Console.WriteLine($"Браво! Позна числото с {attempts} опита.");
+        int points = CalculatePoints(max, attempts);
+        Console.WriteLine($"Браво! Позна числото с {attempts} опита и получаваш {points} точки.");
+    }
+
+    // Точки = горна граница × 10 ÷ брой опити (по-труден обхват и по-малко опити = повече точки)
+    static int CalculatePoints(int max, int attempts)
+    {
+        return max * 10 / attempts;
     }
 
     // Връща горната граница на обхвата или 0 при грешен избор
