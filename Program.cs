@@ -1,0 +1,100 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+class Program
+{
+    static Random rnd = new Random();
+
+    static void Main()
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        Console.InputEncoding = Encoding.Unicode;
+
+        while (true)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Игра „Познай числото“ ===");
+            Console.WriteLine("1. Нова игра");
+            Console.WriteLine("0. Изход");
+            Console.Write("Избор: ");
+            string choice = Console.ReadLine();
+
+            switch (choice)
+            {
+                case "1": PlayGame(); break;
+                case "0": return;
+                default: Console.WriteLine("Невалиден избор."); break;
+            }
+        }
+    }
+
+    static void PlayGame()
+    {
+        int max = ChooseDifficulty();
+        if (max == 0)
+            return;
+
+        int attempts = GuessNumber(max);
+        Console.WriteLine($"Браво! Позна числото с {attempts} опита.");
+    }
+
+    // Връща горната граница на обхвата или 0 при грешен избор
+    static int ChooseDifficulty()
+    {
+        Console.WriteLine("Трудност:");
+        Console.WriteLine("1. Лесно (1 до 50)");
+        Console.WriteLine("2. Средно (1 до 100)");
+        Console.WriteLine("3. Трудно (1 до 1000)");
+        Console.Write("Избор: ");
+        switch (Console.ReadLine())
+        {
+            case "1": return 50;
+            case "2": return 100;
+            case "3": return 1000;
+            default:
+                Console.WriteLine("Невалиден избор.");
+                return 0;
+        }
+    }
+
+    // Една игра: компютърът избира число от 1 до max. Връща броя опити.
+    static int GuessNumber(int max)
+    {
+        int secret = rnd.Next(1, max + 1);
+        int attempts = 0;
+        Console.WriteLine($"Намислих число от 1 до {max}.");
+
+        while (true)
+        {
+            int guess = ReadGuess(max);
+            if (guess == -1)
+                continue; // невалиден вход не се брои за опит
+
+            attempts++;
+            if (guess < secret)
+                Console.WriteLine("По-голямо.");
+            else if (guess > secret)
+                Console.WriteLine("По-малко.");
+            else
+                return attempts;
+        }
+    }
+
+    // Чете число от 1 до max. При грешен вход връща -1.
+    static int ReadGuess(int max)
+    {
+        Console.Write("Твоето предположение: ");
+        if (!int.TryParse(Console.ReadLine(), out int guess))
+        {
+            Console.WriteLine("Това не е число. Не се брои за опит.");
+            return -1;
+        }
+        if (guess < 1 || guess > max)
+        {
+            Console.WriteLine($"Числото трябва да е от 1 до {max}. Не се брои за опит.");
+            return -1;
+        }
+        return guess;
+    }
+}
