@@ -21,6 +21,7 @@ class Program
             Console.WriteLine("=== Игра „Познай числото“ ===");
             Console.WriteLine("1. Нова игра");
             Console.WriteLine("2. Класация топ 5");
+            Console.WriteLine("3. Обратен режим (компютърът познава)");
             Console.WriteLine("0. Изход");
             Console.Write("Избор: ");
             string choice = Console.ReadLine();
@@ -29,6 +30,7 @@ class Program
             {
                 case "1": PlayGame(); break;
                 case "2": ShowTopFive(); break;
+                case "3": ReverseMode(); break;
                 case "0": return;
                 default: Console.WriteLine("Невалиден избор."); break;
             }
@@ -67,6 +69,52 @@ class Program
         bestScores.Add("Георги", 700);
         bestScores.Add("Елена", 430);
         bestScores.Add("Петър", 180);
+    }
+
+    // ---------- Обратен режим ----------
+
+    // Ти мислиш число, компютърът го познава с двоично търсене:
+    // всеки път пробва средата на възможния обхват и го разполовява.
+    static void ReverseMode()
+    {
+        int max = ChooseDifficulty();
+        if (max == 0)
+            return;
+
+        Console.WriteLine($"Намисли число от 1 до {max}.");
+        Console.WriteLine("Отговаряй с: + (твоето е по-голямо), - (по-малко), = (позна).");
+
+        int low = 1;
+        int high = max;
+        int attempts = 0;
+        while (low <= high)
+        {
+            int guess = (low + high) / 2;
+            Console.Write($"Опит {attempts + 1}: {guess}? ");
+            string answer = Console.ReadLine().Trim();
+
+            if (answer == "=")
+            {
+                attempts++;
+                Console.WriteLine($"Познах числото {guess} с {attempts} опита!");
+                return;
+            }
+            else if (answer == "+")
+            {
+                attempts++;
+                low = guess + 1;
+            }
+            else if (answer == "-")
+            {
+                attempts++;
+                high = guess - 1;
+            }
+            else
+            {
+                Console.WriteLine("Отговори с +, - или =. Не се брои за опит.");
+            }
+        }
+        Console.WriteLine("Няма такова число – някой от отговорите не е бил верен.");
     }
 
     // ---------- Рекорди ----------
