@@ -1,0 +1,15 @@
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\bin\Debug\net10.0\Игра „Познай числото“ 1S.B.exe
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\bin\Debug\net10.0\Игра „Познай числото“ 1S.B.deps.json
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\bin\Debug\net10.0\Игра „Познай числото“ 1S.B.runtimeconfig.json
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\bin\Debug\net10.0\Игра „Познай числото“ 1S.B.dll
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\bin\Debug\net10.0\Игра „Познай числото“ 1S.B.pdb
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.AssemblyInfoInputs.cache
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.AssemblyInfo.cs
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.csproj.CoreCompileInputs.cache
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.dll
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\refint\Игра „Познай числото“ 1S.B.dll
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.pdb
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\Игра „Познай числото“ 1S.B.genruntimeconfig.cache
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\ref\Игра „Познай числото“ 1S.B.dll
+C:\Users\PC\source\repos\Игра „Познай числото“ 1S.B\Игра „Познай числото“ 1S.B\obj\Debug\net10.0\____ ___.4BF43D51.Up2Date
